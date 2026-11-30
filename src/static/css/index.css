@@ -341,6 +341,12 @@ img {
     height: 20px;
 }
 
+/* Heavy black wordmark — set just under Akcent's box so the two read at
+   the same weight */
+.hero-press-logo--eureqa {
+    height: 19px;
+}
+
 /* Single-line lockup, so its box is only as tall as the wordmark — sized by
    the letters rather than the box, to read alongside the stacked logos */
 .hero-press-logo--foundhaus {
@@ -2244,6 +2250,10 @@ img {
 
     .hero-press-logo--akcent {
         height: 16px;
+    }
+
+    .hero-press-logo--eureqa {
+        height: 15px;
     }
 
     .hero-press-logo--foundhaus {
