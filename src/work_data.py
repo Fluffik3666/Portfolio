@@ -80,7 +80,8 @@ WORK = [
             'Built the trust and safety side: ICO registration, ID-verified '
             'adults, parental approval and AI screening of every job posted.',
         ],
-        'tags': ['Founder', 'Fundraising', 'Growth', 'Product', 'Safeguarding'],
+        'tags': ['Founder', 'Engineering', 'Fundraising', 'Growth', 'Product',
+                 'Safeguarding'],
         'links': [
             ('kidshustle.app', 'https://kidshustle.app'),
             ('read the Tech.eu piece',
