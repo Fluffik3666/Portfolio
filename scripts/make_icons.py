@@ -111,7 +111,7 @@ def write_og(face):
     draw.text((x, 232), 'Sasha Bagrov',
               font=load_font(SERIF_CANDIDATES, 76), fill=(240, 240, 240))
     draw.line([(x, 348), (x + 54, 348)], fill=(240, 240, 240), width=2)
-    draw.text((x, 382), 'developer, founder, photographer',
+    draw.text((x, 382), 'founder of KidsHustle',
               font=load_font(SANS_CANDIDATES, 27), fill=(150, 150, 150))
     draw.text((x, 424), 'London',
               font=load_font(SANS_CANDIDATES, 27), fill=(150, 150, 150))

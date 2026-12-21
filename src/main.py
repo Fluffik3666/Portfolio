@@ -277,7 +277,7 @@ def page_cache_headers(resp):
 # asking for the old host -- an inbound link, a bookmark, a search result that
 # hasn't been recrawled -- is sent to the same path here, permanently, so the
 # standing those URLs built up transfers rather than being lost to a dead
-# domain. Runs before routing, so it covers every path including /cv,
+# domain. Runs before routing, so it covers every path,
 # /robots.txt and /sitemap.xml.
 @app.before_request
 def redirect_legacy_host():
@@ -360,10 +360,10 @@ def index():
         'index.html',
         seo=seo_mod.page(
             '/',
-            'Sasha Bagrov — Developer, Founder & Photographer in London',
-            'London developer, founder and photographer. Founder of '
-            'KidsHustle, a regulated UK marketplace for teenage work. '
-            'Python, Swift, GCP and Kubernetes.',
+            'Sasha Bagrov, founder of KidsHustle',
+            'Sasha Bagrov is a London founder building KidsHustle, the UK\'s '
+            'first marketplace connecting adults who need jobs done with '
+            'teens who want to earn.',
             og_type='profile',
             schema=[seo_mod.person_schema(), seo_mod.website_schema(),
                     seo_mod.gallery_schema(gallery)],
@@ -371,9 +371,6 @@ def index():
         photos=gallery,
         timeline=work_data.timeline(),
         acts=work_data.acts(),
-        skill_groups=work_data.SKILL_GROUPS,
-        skill_names=work_data.skill_names(),
-        skill_projects=work_data.skill_projects(),
         work=work_data.WORK,
         languages=work_data.LANGUAGES,
         education=work_data.EDUCATION,
@@ -491,17 +488,6 @@ def licensing():
     ))
     return page_cache_headers(resp)
 
-
-@app.route('/cv')
-def serve_cv():
-    resp = send_from_directory(
-        app.static_folder,
-        'media/cv.pdf',
-        mimetype='application/pdf',
-        as_attachment=False,
-        download_name='Sasha-Bagrov-CV.pdf',
-    )
-    return cache_headers(resp)
 
 #! API endpoints
 @app.route('/api/images')
