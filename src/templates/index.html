@@ -39,11 +39,11 @@
                 <span class="line">hi.</span>
                 <span class="line">i'm Sasha.</span>
             </h1>
+            <p class="hero-tagline">founder of <a href="https://kidshustle.app" target="_blank" rel="noopener">KidsHustle</a>, london.</p>
             <nav class="hero-nav">
                 <a href="#about" class="nav-link" data-target="about">about me <span>&rarr;</span></a>
                 <a href="#work" class="nav-link" data-target="work">work <span>&rarr;</span></a>
                 <a href="#photography" class="nav-link nav-link--hole" data-target="photography">photography <i class="bh-seed" aria-hidden="true"><i class="bh-seed-disk"></i></i></a>
-                <a href="/cv" class="nav-link" target="_blank" rel="noopener">cv <span>&rarr;</span></a>
 
                 <!-- The nav is the hero's whole interface, so the booking
                      belongs in it, at the same scale as everything else. A
@@ -118,10 +118,10 @@
         <div class="about-content">
             <h2 class="about-heading">i'm Sasha.</h2>
             <div class="about-text">
-                <p>I'm a developer, photographer, and founder based in London. I'm the CEO of <a href="https://kidshustle.app" target="_blank" rel="noopener">KidsHustle</a> &mdash; a platform helping kids and teens earn money through quick jobs. I wrote about how it came together for <a href="https://www.eureqa.uk/Edition.dc.html?e=constellations#kidshustle" target="_blank" rel="noopener">eureqa!</a>, the student innovation magazine.</p>
-                <p>I build things for the web and Apple platforms, with a stack spanning Python, Swift, and modern web technologies backed by Google Cloud and Kubernetes. I care about clean architecture, developer experience, and shipping things that work.</p>
-                <p>I'm also part of <a href="https://yfl.lovable.app/" target="_blank" rel="noopener">Young Founders of London</a> &mdash; a curated community of the city's most ambitious student entrepreneurs &mdash; and a founding member of <a href="https://foundhaus.app/" target="_blank" rel="noopener">Foundhaus</a>, a private network of people building in London.</p>
-                <p>Outside of code, I do theatre tech, love cooking, and I'm usually out with a camera somewhere in London.</p>
+                <p>I'm the founder of <a href="https://kidshustle.app" target="_blank" rel="noopener">KidsHustle</a>, the UK's first marketplace connecting adults who need jobs done with 13 to 17 year-olds who want to earn. It's been live on the App Store since April 2026 and on Google Play since October, more than 2,000 people have signed up, and we're now raising our pre-seed round.</p>
+                <p>It started when two teenagers knocked on our door offering to wash the car, with no parent in the loop, nothing keeping them safe and cash in hand. Every gig platform in the UK is 18+, so teenagers who want to work get shut out, and a lot of young people end up feeling there's no clear way to get started. KidsHustle gives them that first step. Adults verify their ID before they can see or contact a teen, parents approve their teen's jobs, and payment is only taken once the work is done.</p>
+                <p>I run the whole business, from product and fundraising to marketing, partnerships and compliance, and we ship a new release every week. <a href="https://tech.eu/2026/08/21/at-14-sasha-bagrov-is-building-a-safer-marketplace-for-teenage-odd-jobs/" target="_blank" rel="noopener">Tech.eu</a> covered the story in August, and I wrote about how it all came together for <a href="https://www.eureqa.uk/Edition.dc.html?e=constellations#kidshustle" target="_blank" rel="noopener">eureqa!</a>, the student innovation magazine.</p>
+                <p>I'm a member of <a href="https://yfl.lovable.app/" target="_blank" rel="noopener">Young Founders of London</a> and a founding member of <a href="https://foundhaus.app/" target="_blank" rel="noopener">Foundhaus</a>. Outside KidsHustle I co-run the photography club at school and work in school theatre as a deputy stage manager, and I'm usually out somewhere in London with a camera.</p>
             </div>
             <div class="featured-in">
                 <h3 class="featured-in-label">featured in</h3>
@@ -227,7 +227,7 @@
         <div class="work-inner">
             <h2 class="section-heading">work.</h2>
             <p class="work-intro">
-                five strands, three years, mostly running at the same time.
+                three years, one company, and a few other things along the way.
                 <span class="work-intro-call">scroll to call the show.</span>
             </p>
 
@@ -244,10 +244,6 @@
                             <span class="show-stat">
                                 <span class="show-num" id="show-running">1</span>
                                 <span class="show-unit">running at once</span>
-                            </span>
-                            <span class="show-stat">
-                                <span class="show-num" id="show-play">19</span>
-                                <span class="show-unit">technologies in play</span>
                             </span>
                         </div>
 
@@ -392,10 +388,10 @@
                         {% endfor %}
                     </ul>
                     {% endif %}
-                    {% if e.stack %}
+                    {% if e.tags %}
                     <div class="detail-stack">
-                        {% for slug in e.stack %}
-                        <span class="chip chip--inline">{{ skill_names[slug] }}</span>
+                        {% for tag in e.tags %}
+                        <span class="chip chip--inline">{{ tag }}</span>
                         {% endfor %}
                     </div>
                     {% endif %}
@@ -408,35 +404,6 @@
                     {% endif %}
                 </article>
                 {% endfor %}
-            </div>
-
-            <!-- ── The stack, lighting up as it enters play ── -->
-            <div class="work-block" id="stack-block">
-                <div class="work-block-head">
-                    <h3 class="work-subheading">the stack it took</h3>
-                    <span class="work-hint"><span id="stack-live">0</span> of {{ skill_names|length }} in play <span id="stack-when">now</span></span>
-                </div>
-                <div class="stack-groups">
-                    {% for group in skill_groups %}
-                    <div class="stack-group">
-                        <span class="stack-group-label">{{ group.label }}</span>
-                        <div class="stack-chips">
-                            {% for slug, name in group.skills %}
-                            <span class="chip" data-skill="{{ slug }}"
-                                  data-projects="{{ skill_projects[slug]|join(' ') }}">{{ name }}</span>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </div>
-
-            <!-- GitHub Repos -->
-            <div class="work-block">
-                <h3 class="work-subheading">open source</h3>
-                <div class="github-list" id="github-repos">
-                    <div class="loading-repos">loading repositories...</div>
-                </div>
             </div>
 
             <!-- Elsewhere -->
@@ -457,10 +424,6 @@
                             <span class="meta-val">{{ education.place }} &middot; {{ education.period }}</span>
                         </li>
                     </ul>
-                </div>
-                <div class="meta-col">
-                    <h3 class="work-subheading">the long version</h3>
-                    <a class="meta-cv" href="/cv" target="_blank" rel="noopener">full cv <span>&rarr;</span></a>
                 </div>
             </div>
         </div>

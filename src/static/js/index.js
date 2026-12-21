@@ -12,16 +12,6 @@
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
         'July', 'August', 'September', 'October', 'November', 'December'];
 
-    // ── Language colors for GitHub ──
-    const langColors = {
-        JavaScript: '#f1e05a', Python: '#3572A5', Swift: '#F05138',
-        HTML: '#e34c26', CSS: '#563d7c', TypeScript: '#3178c6',
-        Shell: '#89e051', Go: '#00ADD8', Rust: '#dea584',
-        Java: '#b07219', Ruby: '#701516', Kotlin: '#A97BFF',
-        Dart: '#00B4AB', 'C++': '#f34b7d', C: '#555555',
-        'Jupyter Notebook': '#DA5B0B', Dockerfile: '#384d54'
-    };
-
     // ── Section navigation ──
     function showSection(id) {
         if (currentSection === id || falling) return;
@@ -90,6 +80,11 @@
             { opacity: 0, y: 30 },
             { opacity: 1, y: 0, duration: 0.8, stagger: 0.15 },
             '-=0.7'
+        )
+        .fromTo('.hero-tagline',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.6 },
+            '-=0.5'
         )
         .fromTo('.nav-link',
             { opacity: 0, y: 20 },
@@ -205,16 +200,6 @@
         const playhead = document.getElementById('stage-playhead');
         const whenEl = document.getElementById('show-when');
         const runningEl = document.getElementById('show-running');
-        const playEl = document.getElementById('show-play');
-
-        // Skills are credited to the span of the work that used them, so the
-        // "in play" figure counts the stacks of whatever is running.
-        const stacks = {};
-        document.querySelectorAll('.chip[data-projects]').forEach(chip => {
-            chip.dataset.projects.split(' ').filter(Boolean).forEach(slug => {
-                (stacks[slug] = stacks[slug] || []).push(chip.dataset.skill);
-            });
-        });
 
         const easeInOut = k => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
 
@@ -238,7 +223,6 @@
 
             let running = 0;
             const liveLanes = new Set();
-            const inPlay = new Set();
 
             rows.forEach(row => {
                 const stop = row.end === null ? nowT : row.end;
@@ -254,7 +238,6 @@
                 if (live) {
                     running++;
                     liveLanes.add(row.lane);
-                    (stacks[row.slug] || []).forEach(s => inPlay.add(s));
                 }
             });
 
@@ -266,7 +249,6 @@
                 ? 'now'
                 : `${MONTHS[month].toLowerCase()} ${year}`;
             runningEl.textContent = running;
-            playEl.textContent = inPlay.size;
         }
 
         // ── GO ──
@@ -334,8 +316,6 @@
         const playhead = document.getElementById('tl-playhead');
         const dateEl = document.getElementById('tl-date');
         const countEl = document.getElementById('tl-count');
-        const stackLiveEl = document.getElementById('stack-live');
-        const stackWhenEl = document.getElementById('stack-when');
 
         const rows = Array.from(root.querySelectorAll('.tl-row')).map(el => ({
             el,
@@ -346,11 +326,6 @@
             fill: el.querySelector('.tl-bar-fill'),
             bar: el.querySelector('.tl-bar'),
         }));
-        // A chip is lit while any project using it is running at the playhead.
-        // The CV has no per-skill adoption dates, so a tool is credited to the
-        // span of the work that used it -- hence "in play", not "learned by".
-        const chips = Array.from(document.querySelectorAll('.chip[data-projects]'))
-            .map(el => ({ el, projects: el.dataset.projects.split(' ').filter(Boolean) }));
         const details = Array.from(document.querySelectorAll('.detail'));
 
         const RANGE_MAX = Number(range.max);
@@ -365,7 +340,6 @@
                 `calc(var(--name-col) + var(--gutter) + ${pct}% * var(--track-ratio, 1))`;
 
             let running = 0;
-            const liveProjects = new Set();
             rows.forEach(row => {
                 const stop = row.end === null ? nowT : row.end;
                 const begun = t >= row.start;
@@ -380,17 +354,7 @@
                 const active = begun && t <= stop;
                 row.el.classList.toggle('is-future', !begun);
                 row.el.classList.toggle('is-past', begun && t > stop);
-                if (active) {
-                    running++;
-                    liveProjects.add(row.slug);
-                }
-            });
-
-            let lit = 0;
-            chips.forEach(chip => {
-                const on = chip.projects.some(slug => liveProjects.has(slug));
-                chip.el.classList.toggle('is-live', on);
-                if (on) lit++;
+                if (active) running++;
             });
 
             const year = Math.floor(t + 1e-9);
@@ -398,10 +362,6 @@
             const atNow = t >= nowT - 1e-6;
             dateEl.textContent = atNow ? 'now' : `${MONTHS[month]} ${year}`;
             countEl.textContent = running;
-            stackLiveEl.textContent = lit;
-            stackWhenEl.textContent = atNow
-                ? 'now'
-                : `in ${MONTHS[month].slice(0, 3).toLowerCase()} ${year}`;
         }
 
         // The track is narrower than the figure, so a percentage of the track
@@ -827,57 +787,6 @@
             src: `/images/${i}?w=600&q=80`,
             alt: `Photo ${i}`
         })));
-    }
-
-    // ── GitHub repos ──
-    async function fetchGitHubRepos() {
-        const container = document.getElementById('github-repos');
-        try {
-            const res = await fetch('https://api.github.com/users/Fluffik3666/repos?sort=updated&per_page=30');
-            if (!res.ok) throw new Error('GitHub API error');
-            const repos = await res.json();
-
-            // Filter out forks and empty repos, take top ones
-            const filtered = repos
-                .filter(r => !r.fork && r.description)
-                .slice(0, 8);
-
-            if (filtered.length === 0) {
-                container.innerHTML = '<p class="loading-repos">no public repositories found.</p>';
-                return;
-            }
-
-            container.innerHTML = filtered.map(repo => `
-                <a href="${repo.html_url}" target="_blank" rel="noopener" class="repo-row">
-                    <span class="repo-name">${repo.name}</span>
-                    ${repo.description ? `<span class="repo-desc">${repo.description}</span>` : '<span class="repo-desc"></span>'}
-                    <span class="repo-meta">
-                        ${repo.language ? `<span class="repo-lang"><span class="lang-dot" style="background:${langColors[repo.language] || '#ccc'}"></span>${repo.language}</span>` : ''}
-                        ${repo.stargazers_count > 0 ? `<span>${repo.stargazers_count} stars</span>` : ''}
-                    </span>
-                </a>
-            `).join('');
-
-        } catch (e) {
-            // Show repos without descriptions too as fallback
-            try {
-                const res = await fetch('https://api.github.com/users/Fluffik3666/repos?sort=updated&per_page=12');
-                const repos = await res.json();
-                const filtered = repos.filter(r => !r.fork).slice(0, 8);
-
-                container.innerHTML = filtered.map(repo => `
-                    <a href="${repo.html_url}" target="_blank" rel="noopener" class="repo-row">
-                        <span class="repo-name">${repo.name}</span>
-                        ${repo.description ? `<span class="repo-desc">${repo.description}</span>` : '<span class="repo-desc"></span>'}
-                        <span class="repo-meta">
-                            ${repo.language ? `<span class="repo-lang"><span class="lang-dot" style="background:${langColors[repo.language] || '#ccc'}"></span>${repo.language}</span>` : ''}
-                        </span>
-                    </a>
-                `).join('');
-            } catch {
-                container.innerHTML = '<p class="loading-repos">could not load repositories.</p>';
-            }
-        }
     }
 
     // ── Lightbox ──
@@ -1586,7 +1495,6 @@
         if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
         initWork();
         initShow();
-        fetchGitHubRepos();
         setupLightbox();
     });
 })();

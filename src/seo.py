@@ -37,7 +37,7 @@ TWITTER_HANDLE = '@sashabagrov'
 
 OG_IMAGE = '/static/images/og/og-card.jpg'
 OG_IMAGE_W, OG_IMAGE_H = 1200, 630
-OG_IMAGE_ALT = 'Sasha Bagrov — developer, founder and photographer, London'
+OG_IMAGE_ALT = 'Sasha Bagrov, founder of KidsHustle, London'
 
 LICENSING_PATH = '/licensing'
 LICENSING_EMAIL = 'sasha@urbanmechanics.co.uk'
@@ -47,7 +47,6 @@ COPYRIGHT_NOTICE = '© Sasha Bagrov. All rights reserved.'
 # Pages worth indexing, in sitemap order. Anything not listed here is an API.
 SITEMAP = [
     {'path': '/', 'priority': '1.0', 'changefreq': 'monthly'},
-    {'path': '/cv', 'priority': '0.6', 'changefreq': 'monthly'},
     {'path': LICENSING_PATH, 'priority': '0.3', 'changefreq': 'yearly'},
 ]
 
@@ -119,11 +118,10 @@ def person_schema():
         'name': AUTHOR,
         'url': SITE_URL,
         'image': absolute(OG_IMAGE),
-        'jobTitle': 'Founder & Software Engineer',
+        'jobTitle': 'Founder',
         'description': (
-            'Developer, founder and photographer in London. Founder of '
-            'KidsHustle, a regulated UK marketplace connecting teenagers with '
-            'local paid work.'
+            "London founder building KidsHustle, the UK's first marketplace "
+            'connecting adults who need jobs done with teens who want to earn.'
         ),
         'address': {
             '@type': 'PostalAddress',
@@ -139,7 +137,6 @@ def person_schema():
             '@type': 'EducationalOrganization',
             'name': work_data.EDUCATION['name'],
         },
-        'knowsAbout': sorted(work_data.skill_names().values()),
         'sameAs': PROFILES,
     }
 
@@ -240,7 +237,7 @@ def webmanifest():
     return {
         'name': SITE_NAME,
         'short_name': 'Sasha',
-        'description': 'Developer, founder and photographer in London.',
+        'description': 'Founder of KidsHustle, London.',
         'start_url': '/',
         'display': 'standalone',
         'background_color': '#000000',
